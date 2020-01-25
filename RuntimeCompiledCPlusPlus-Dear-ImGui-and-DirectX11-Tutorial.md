@@ -29,12 +29,12 @@ If you download the code via the "Download ZIP" approach, you'll also need to do
 
 The project is split into [several branches](https://github.com/dougbinks/RCCpp_DX11_Example/branches/all) to allow you to navigate to important points in its development, notably:
 
-Project_Setup - [branch](https://github.com/dougbinks/RCCpp_DX11_Example/tree/Project_Setup) - [.zip](https://github.com/dougbinks/RCCpp_DX11_Example/archive/Project_Setup.zip)
-Working_RCC++ - [branch](https://github.com/dougbinks/RCCpp_DX11_Example/tree/Working_RCC++) - [.zip](https://github.com/dougbinks/RCCpp_DX11_Example/archive/Working_RCC++.zip)
-RCC++_With_ImGui - [branch](https://github.com/dougbinks/RCCpp_DX11_Example/tree/RCC++_With_ImGui) - [.zip](https://github.com/dougbinks/RCCpp_DX11_Example/archive/RCC++_With_ImGui.zip)
-RCC++_With_D3D - [branch](https://github.com/dougbinks/RCCpp_DX11_Example/tree/RCC++_With_D3D) - [.zip](https://github.com/dougbinks/RCCpp_DX11_Example/archive/RCC++_With_D3D.zip)
-RCC++_With_D3D_Library - [branch](https://github.com/dougbinks/RCCpp_DX11_Example/tree/RCC++_With_D3D_Library) - [.zip](https://github.com/dougbinks/RCCpp_DX11_Example/archive/RCC++_With_D3D_Library.zip)
-master (latest code). - [branch](https://github.com/dougbinks/RCCpp_DX11_Example/tree/master) - [.zip](https://github.com/dougbinks/RCCpp_DX11_Example/archive/master.zip)
+1. Project_Setup - [branch](https://github.com/dougbinks/RCCpp_DX11_Example/tree/Project_Setup) - [.zip](https://github.com/dougbinks/RCCpp_DX11_Example/archive/Project_Setup.zip)
+1. Working_RCC++ - [branch](https://github.com/dougbinks/RCCpp_DX11_Example/tree/Working_RCC++) - [.zip](https://github.com/dougbinks/RCCpp_DX11_Example/archive/Working_RCC++.zip)
+1. RCC++_With_ImGui - [branch](https://github.com/dougbinks/RCCpp_DX11_Example/tree/RCC++_With_ImGui) - [.zip](https://github.com/dougbinks/RCCpp_DX11_Example/archive/RCC++_With_ImGui.zip)
+1. RCC++_With_D3D - [branch](https://github.com/dougbinks/RCCpp_DX11_Example/tree/RCC++_With_D3D) - [.zip](https://github.com/dougbinks/RCCpp_DX11_Example/archive/RCC++_With_D3D.zip)
+1. RCC++_With_D3D_Library - [branch](https://github.com/dougbinks/RCCpp_DX11_Example/tree/RCC++_With_D3D_Library) - [.zip](https://github.com/dougbinks/RCCpp_DX11_Example/archive/RCC++_With_D3D_Library.zip)
+1. master (latest code). - [branch](https://github.com/dougbinks/RCCpp_DX11_Example/tree/master) - [.zip](https://github.com/dougbinks/RCCpp_DX11_Example/archive/master.zip)
 
 With git the following command can be used to change branches (using the RCC++_With_ImGui branch as an example):
 
@@ -48,22 +48,22 @@ Both Dear ImGui and RCC++ are on Github, and both provide Visual Studio project 
 For detailed steps see the [repo commit history on branch  Project_Setup](https://github.com/dougbinks/RCCpp_DX11_Example/commits/Project_Setup).
 
 The principal steps are to create a new Visual Studio solution with the ```example_win32_directx11``` Dear ImGui example and the RCC++ libraries. RCC++ consists of two libraries:
-the RuntimeCompiler which handles compiling; and 
-RuntimeObjectSystem which handles automatically compiling the appropriate files (this will be detailed later) whenever a file is changed.
+- the RuntimeCompiler which handles compiling; and 
+- RuntimeObjectSystem which handles automatically compiling the appropriate files (this will be detailed later) whenever a file is changed.
 
 A useful tip is that Visual Studio projects consist of two files - the .vcxproj and .vcxproj.filters file. The other VS files aren't required to setup a project.
 
 The setup consists of the following steps:
-Set up a new repo and add RCC++ and Dear ImGui as submodules. If git isn't being used this step would be to create an empty directory for the project and download RCC++ and Dear ImGui into separate sub-directories
-Test the example code for both works. This requires the projects to be updated to an installed version of Visual Studio which we're prompted for on opening the solution for the first time. Discard the project changes once tested
-Create an empty Visual Studio Win32 Console project, and delete the project as we'll be making our own
-Copy the example code and project to our root folder. Change the paths using a text editor with search and replace
-Copy the RCC++ project files to our root folder. Change the paths using a text editor with search and replace
-Add the projects to our solution and switch the platform toolset to our version of Visual Studio: version 142 for Visual Studio 2019
-Add the include directories to the RCC++ RuntimeCompiler and RuntimeObjectSystem directories
-Setup project dependencies - right click on the Solution in the Solution Explorer and select Project Dependencies. For the project RCCpp_DX11_Example the RuntimeCompiler and RuntimeObjectSystem should be selected as 'depends on'.
-Right click on the RCCpp_DX11_Example project and select Properties. Under the Linker General settings add the output directory as an Additional Library Directory by entering $(OutDir) before the other directories.
-In the Linker Input properties for the RCCpp_DX11_Example  project add RuntimeCompiler.lib and RuntimeObjectSystem.lib as link Additional Dependencies.
+1. Set up a new repo and add RCC++ and Dear ImGui as submodules. If git isn't being used this step would be to create an empty directory for the project and download RCC++ and Dear ImGui into separate sub-directories
+1. Test the example code for both works. This requires the projects to be updated to an installed version of Visual Studio which we're prompted for on opening the solution for the first time. Discard the project changes once tested
+1. Create an empty Visual Studio Win32 Console project, and delete the project as we'll be making our own
+1. Copy the example code and project to our root folder. Change the paths using a text editor with search and replace
+1. Copy the RCC++ project files to our root folder. Change the paths using a text editor with search and replace
+1. Add the projects to our solution and switch the platform toolset to our version of Visual Studio: version 142 for Visual Studio 2019
+1. Add the include directories to the RCC++ RuntimeCompiler and RuntimeObjectSystem directories
+1. Setup project dependencies - right click on the Solution in the Solution Explorer and select Project Dependencies. For the project RCCpp_DX11_Example the RuntimeCompiler and RuntimeObjectSystem should be selected as 'depends on'.
+1. Right click on the RCCpp_DX11_Example project and select Properties. Under the Linker General settings add the output directory as an Additional Library Directory by entering $(OutDir) before the other directories.
+1. In the Linker Input properties for the RCCpp_DX11_Example  project add RuntimeCompiler.lib and RuntimeObjectSystem.lib as link Additional Dependencies.
 
 The code up to this point is available in the example from the branch Project_Setup at https://github.com/dougbinks/RCCpp_DX11_Example/tree/Project_Setup. This runs the Dear ImGui example code and has the RuntimeCompiler and RuntimeObjectSystem libraries linked, but has no RCC++ code setup as yet.
 
@@ -504,12 +504,12 @@ The code up to this point is available in the example from the branch RCC++_With
 ## Conclusion
 This tutorial has covered:
 
-Adding the required RCC++ projects to a Visual Studio project
-Adding a file with a class which can be compiled using runtime compilation
-Adding the code needed to detect file changes, compile and then load them
-Passing information to & from the runtime compiled code with the system table
-Using source code dependencies
-Using code which has abstract interfaces such as the ```ID3D11DeviceContext```
-Linking to libraries with runtime compiled code
+1. Adding the required RCC++ projects to a Visual Studio project
+1. Adding a file with a class which can be compiled using runtime compilation
+1. Adding the code needed to detect file changes, compile and then load them
+1. Passing information to & from the runtime compiled code with the system table
+1. Using source code dependencies
+1. Using code which has abstract interfaces such as the ```ID3D11DeviceContext```
+1. Linking to libraries with runtime compiled code
 
 These techniques are the main approaches for building applications which use RCC++. For more advanced usage, from adding runtime protection, setting compiler optimization and debug levels, disabling RCC++ in shipping, to undo and redo functionality etc. check out the [Runtime Compiled C++ Wiki](https://github.com/RuntimeCompiledCPlusPlus/RuntimeCompiledCPlusPlus/wiki).
