@@ -57,13 +57,23 @@ The setup consists of the following steps:
 1. Set up a new repo and add RCC++ and Dear ImGui as submodules. If git isn't being used this step would be to create an empty directory for the project and download RCC++ and Dear ImGui into separate sub-directories
 1. Test the example code for both works. This requires the projects to be updated to an installed version of Visual Studio which we're prompted for on opening the solution for the first time. Discard the project changes once tested
 1. Create an empty Visual Studio Win32 Console project, and delete the project as we'll be making our own
-1. Copy the example code and project to our root folder. Change the paths using a text editor with search and replace
-1. Copy the RCC++ project files to our root folder. Change the paths using a text editor with search and replace
+1. Copy the example code from ```imgui\examples\example_win32_directx11``` root folder; ```main.cpp```, ```example_win32_directx11.vcxproj``` and ```example_win32_directx11.vcxproj.filters``` need to be copied.
+1. Rename ```example_win32_directx11.vcxproj.*``` in the root folder to ```RCCpp_DX11_Example.*```, the same names as the project we deleted above.
+1. Change the following paths in the project files ```RCCpp_DX11_Example.vcxproj.*``` we just renamed using a text editor with search and replace:
+    1. Replace ```../..``` with ```imgui```
+    1. Replace ```..``` with ```imgui\examples```
+1. Copy the RCC++ project files to our root folder. Change the following paths using a text editor with search and replace
+    1. In ```RuntimeObjectSystem.vcxproj``` and ```RuntimeObjectSystem.vcxproj.filters```:
+        1. Replace ```<ClInclude Include="``` with ```<ClInclude Include="RuntimeCompiledCPlusPlus\Aurora\RuntimeObjectSystem\```
+        1. Replace ```<ClCompile Include="``` with ```<ClCompile Include="RuntimeCompiledCPlusPlus\Aurora\RuntimeObjectSystem\```
+    1. In ```RuntimeCompiler.vcxproj``` and ```RuntimeCompiler.vcxproj.filters``` ( renamed from RuntimeCompiler_VS2010.* ):
+        1. Replace ```<ClCompile Include="``` with ```<ClCompile Include="RuntimeCompiledCPlusPlus\Aurora\RuntimeCompiler\```
+        1. Replace ```<ClInclude Include="``` with ```<ClInclude Include="RuntimeCompiledCPlusPlus\Aurora\RuntimeCompiler\```
 1. Add the projects to our solution and switch the platform toolset to our version of Visual Studio: version 142 for Visual Studio 2019
 1. Add the include directories to the RCC++ RuntimeCompiler and RuntimeObjectSystem directories
-1. Setup project dependencies - right click on the Solution in the Solution Explorer and select Project Dependencies. For the project RCCpp_DX11_Example the RuntimeCompiler and RuntimeObjectSystem should be selected as 'depends on'.
-1. Right click on the RCCpp_DX11_Example project and select Properties. Under the Linker General settings add the output directory as an Additional Library Directory by entering $(OutDir) before the other directories.
-1. In the Linker Input properties for the RCCpp_DX11_Example  project add RuntimeCompiler.lib and RuntimeObjectSystem.lib as link Additional Dependencies.
+1. Setup project dependencies - right click on the Solution in the Solution Explorer and select Project Dependencies. For the project ```RCCpp_DX11_Example``` the ```RuntimeCompiler``` and ```RuntimeObjectSystem``` should be selected as 'depends on'.
+1. Right click on the ```RCCpp_DX11_Example``` project and select Properties. Under the Linker General settings add the output directory as an Additional Library Directory by entering ```$(OutDir)``` before the other directories.
+1. In the Linker Input properties for the ```RCCpp_DX11_Example```  project add ```RuntimeCompiler.lib``` and ```RuntimeObjectSystem.lib``` as link Additional Dependencies.
 
 The code up to this point is available in the example from the branch Project_Setup at https://github.com/dougbinks/RCCpp_DX11_Example/tree/Project_Setup. This runs the Dear ImGui example code and has the RuntimeCompiler and RuntimeObjectSystem libraries linked, but has no RCC++ code setup as yet.
 
