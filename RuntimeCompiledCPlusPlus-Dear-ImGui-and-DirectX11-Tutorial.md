@@ -63,12 +63,13 @@ The setup consists of the following steps:
     1. Replace ```../..``` with ```imgui```
     1. Replace ```..``` with ```imgui\examples```
 1. Copy the RCC++ project files to our root folder. Change the following paths using a text editor with search and replace
-    1. In ```RuntimeObjectSystem.vcxproj``` and ```RuntimeObjectSystem.vcxproj.filters```:
-        1. Replace ```<ClInclude Include="``` with ```<ClInclude Include="RuntimeCompiledCPlusPlus\Aurora\RuntimeObjectSystem\```
-        1. Replace ```<ClCompile Include="``` with ```<ClCompile Include="RuntimeCompiledCPlusPlus\Aurora\RuntimeObjectSystem\```
     1. In ```RuntimeCompiler.vcxproj``` and ```RuntimeCompiler.vcxproj.filters``` ( renamed from RuntimeCompiler_VS2010.* ):
         1. Replace ```<ClCompile Include="``` with ```<ClCompile Include="RuntimeCompiledCPlusPlus\Aurora\RuntimeCompiler\```
         1. Replace ```<ClInclude Include="``` with ```<ClInclude Include="RuntimeCompiledCPlusPlus\Aurora\RuntimeCompiler\```
+    1. In ```RuntimeObjectSystem.vcxproj``` and ```RuntimeObjectSystem.vcxproj.filters```:
+        1. Replace ```<ClCompile Include="``` with ```<ClCompile Include="RuntimeCompiledCPlusPlus\Aurora\RuntimeObjectSystem\```
+         1. Replace ```<ClInclude Include="``` with ```<ClInclude Include="RuntimeCompiledCPlusPlus\Aurora\RuntimeObjectSystem\```
+
 1. Add the projects to our solution and switch the platform toolset to our version of Visual Studio: version 142 for Visual Studio 2019
 1. Add the include directories to the RCC++ RuntimeCompiler and RuntimeObjectSystem directories
 1. Setup project dependencies - right click on the Solution in the Solution Explorer and select Project Dependencies. For the project ```RCCpp_DX11_Example``` the ```RuntimeCompiler``` and ```RuntimeObjectSystem``` should be selected as 'depends on'.
