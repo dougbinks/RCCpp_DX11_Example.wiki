@@ -1,5 +1,5 @@
 # RuntimeCompiledCPlusPlus Dear ImGui and DirectX11 Tutorial
-This tutorial takes a small DirectX11 project, the Dear ImGui Example, and adds Runtime Compile C++ to it. This enables us to edit the code at runtime and see the results live, without recompiling and restarting the project. 
+This tutorial takes a small DirectX11 project, the Dear ImGui Example, and adds Runtime Compiled C++ to it. This enables us to edit the code at runtime and see the results live, without recompiling and restarting the project. 
 
 This is a Windows only project but both Dear ImGui and Runtime Compiled C++ are cross platform. Thanks to Jonathan Bleeker and [Milviz](https://milviz.com/flight/index.php) for funding this tutorial.
 
