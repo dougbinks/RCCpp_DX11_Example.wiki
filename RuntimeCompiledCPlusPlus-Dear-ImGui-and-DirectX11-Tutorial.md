@@ -60,7 +60,7 @@ The setup consists of the following steps:
 1. Copy the example code from ```imgui\examples\example_win32_directx11``` root folder; ```main.cpp```, ```example_win32_directx11.vcxproj``` and ```example_win32_directx11.vcxproj.filters``` need to be copied.
 1. Rename ```example_win32_directx11.vcxproj.*``` in the root folder to ```RCCpp_DX11_Example.*```, the same names as the project we deleted above.
 1. Change the following paths in the project files ```RCCpp_DX11_Example.vcxproj.*``` we just renamed using a text editor with search and replace:
-    1. Replace ```../..``` with ```imgui```
+    1. Replace ```..\..``` with ```imgui```
     1. Replace ```..``` with ```imgui\examples```
 1. Copy the RCC++ project files to our root folder. Change the following paths using a text editor with search and replace
     1. In ```RuntimeCompiler.vcxproj``` and ```RuntimeCompiler.vcxproj.filters``` ( renamed from RuntimeCompiler_VS2010.* ):
