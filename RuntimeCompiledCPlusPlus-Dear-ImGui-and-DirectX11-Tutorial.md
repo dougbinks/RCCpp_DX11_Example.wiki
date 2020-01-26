@@ -41,7 +41,8 @@ With git the following command can be used to change branches (using the RCC++_W
 ```
 git checkout RCC++_With_ImGui
 ```
-## Initial Project Setup with Visual StudioIn this section I'm going to give an overview of the steps needed to setup a Visual Studio solution and projects with the files needed for RCC++, using the Dear ImGui example app as a basis.
+## Initial Project Setup with Visual Studio
+In this section I'm going to give an overview of the steps needed to setup a Visual Studio solution and projects with the files needed for RCC++, using the Dear ImGui example app as a basis.
 
 Both Dear ImGui and RCC++ are on Github, and both provide Visual Studio project files. However, the project files need to be updated to match the version of VS in use. A simple approach to the project setup would be to fork each repo, but for this tutorial we copy the project files into another folder so we can keep the source repos clean of any changes.
 
