@@ -294,6 +294,8 @@ The ```RUNTIME_COMPILER_SOURCEDEPENDENCY_FILE``` macro allows us to specify file
 
 Changes to RCCppMainLoop.cpp:
 ```
+#include "imgui.h"
+
 // add imgui source dependencies
 // an alternative is to put imgui into a library and use RuntimeLinkLibrary
 #include "RuntimeSourceDependency.h"
