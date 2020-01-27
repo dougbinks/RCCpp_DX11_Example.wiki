@@ -273,7 +273,7 @@ bool RCCppInit()
     }
 
     // ensure include directories are set - use location of this file as starting point
-    FileSystemUtils::Path basePath = g_SystemTable.pRuntimeObjectSystem->FindFile( __FILE__ ).ParentPath();
+    FileSystemUtils::Path basePath = g_pRuntimeObjectSystem->FindFile( __FILE__ ).ParentPath();
     FileSystemUtils::Path imguiIncludeDir = basePath / "imgui";
     g_pRuntimeObjectSystem->AddIncludeDir( imguiIncludeDir.c_str() );
 
