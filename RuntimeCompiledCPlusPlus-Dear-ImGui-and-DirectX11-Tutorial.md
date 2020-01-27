@@ -252,9 +252,7 @@ The constructor uses the PerModuleInterface to access the system table and set p
 
 
 
-In main.cpp we now create a SystemTable object and change our RCC++ initialization code:
-
-
+In main.cpp we now create a SystemTable object and change our RCC++ initialization code to pass the SystemTable to the RuntimeObjectSystem and at the same time we add code to add an include directory to the RCC++ build system using ```AddIncludeDir()```.:
 ```
 #include "SystemTable.h"
 #include "RCCppMainLoop.h"
@@ -273,6 +271,12 @@ bool RCCppInit()
         g_pRuntimeObjectSystem = NULL;
         return false;
     }
+
+    // ensure include directories are set - use location of this file as starting point
+    FileSystemUtils::Path basePath = g_SystemTable.pRuntimeObjectSystem->FindFile( __FILE__ ).ParentPath();
+    FileSystemUtils::Path imguiIncludeDir = basePath / "imgui";
+    g_SystemTable.pRuntimeObjectSystem->AddIncludeDir( imguiIncludeDir.c_str() );
+
     return true;
 }
 ```
