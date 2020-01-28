@@ -513,9 +513,17 @@ struct RCCppMainLoop : RCCppMainLoopI, TInterface<IID_IRCCPP_MAIN_LOOP,IObject>
 };
 ```
 
-These functions are essentially the same as we had in the ```main.cpp``` code.
+These functions are the same as we had in the ```main.cpp``` code, but with the struct access ```g_SystemTable.``` replaced with the system table pointer access ```g_pSys->```. In ```main.cpp``` we remove these functions and their forward declarations and add ```g_SystemTable.pRCCppMainLoopI->``` in front of calls to these functions as they are now accessed through the pointer to our RCCppMainLoop object pointer in the System Table. So for example:
+```
+        CleanupDeviceD3D();
+```
+becomes:
+```
+        g_SystemTable.pRCCppMainLoopI->CleanupDeviceD3D();
+```
 
 The code up to this point is available in the example from the branch RCC++_With_D3D at https://github.com/dougbinks/RCCpp_DX11_Example/tree/RCC++_With_D3D_Library.
+
 ## Conclusion
 This tutorial has covered:
 
