@@ -525,8 +525,9 @@ becomes:
 The code up to this point is available in the example from the branch RCC++_With_D3D at https://github.com/dougbinks/RCCpp_DX11_Example/tree/RCC++_With_D3D_Library.
 
 ## Conclusion
-This tutorial has covered:
+In addition to showing how to convert a small example to code which can use RCC++ for live code editing, the RCCpp_DX11_Example is a good starting point for prototyping Dear ImGui code.
 
+This tutorial has covered:
 1. Adding the required RCC++ projects to a Visual Studio project
 1. Adding a file with a class which can be compiled using runtime compilation
 1. Adding the code needed to detect file changes, compile and then load them
