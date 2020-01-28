@@ -198,9 +198,7 @@ struct RCCppMainLoopI
 };
 ```
 
-
 Next step is to include the header in RCCppMainLoop.cpp then derive from the interface with an implementation of the MainLoop() function we added:
-
 ```
 struct RCCppMainLoop : RCCppMainLoopI, TInterface<IID_IRCCPP_MAIN_LOOP,IObject>
 {
@@ -250,8 +248,6 @@ struct RCCppMainLoop : RCCppMainLoopI, TInterface<IID_IRCCPP_MAIN_LOOP,IObject>
 
 The constructor uses the PerModuleInterface to access the system table and set pRCCppMainLoopI. So when RCCppMainLoop  is recompiled we'll automatically see this pointer switch to the new class.
 
-
-
 In main.cpp we now create a SystemTable object and change our RCC++ initialization code to pass the SystemTable to the RuntimeObjectSystem and at the same time we add code to add an include directory to the RCC++ build system using ```AddIncludeDir()```.:
 ```
 #include "SystemTable.h"
@@ -282,7 +278,6 @@ bool RCCppInit()
 ```
 
 We also add a call to the MainLoop() function in our main.cpp loop:
-
 ```
         // Call the function in our RCC++ class
         g_SystemTable.pRCCppMainLoopI->MainLoop();
@@ -317,7 +312,9 @@ RUNTIME_COMPILER_SOURCEDEPENDENCY_FILE( "imgui/imgui_demo", ".cpp" );
         ImGui::End();
     }
 ```
+
 The code up to this point is available in the example from the branch RCC++_With_ImGui at https://github.com/dougbinks/RCCpp_DX11_Example/tree/RCC++_With_ImGui. The Dear ImGui code in MainLoop() can now be modified at runtime.
+
 ## Using DirectX with RCC++: part 1
 For detailed steps take a look at the [repo commit history up to branch RCC++_With_D3D](https://github.com/dougbinks/RCCpp_DX11_Example/commits/RCC++_With_D3D).
 
@@ -365,8 +362,6 @@ We can now use the device context in our RCCppMainLoop.cpp code:
 ```
 // ...
 
-#include "RuntimeLinkLibrary.h"
-RUNTIME_COMPILER_LINKLIBRARY( "d3d11.lib" ); 
 #include <d3d11.h>
 #define DIRECTINPUT_VERSION 0x0800
 
@@ -383,7 +378,7 @@ RUNTIME_COMPILER_LINKLIBRARY( "d3d11.lib" );
 //...
 ```
 
-However we've not been able to move over the call to ```Present()``` at this point as this we need to call ```ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());``` which is a function in imgui_impl_dx11.h. We could move all the Dear ImGui code into a library and then [use the library from the runtime modifiable code](https://github.com/RuntimeCompiledCPlusPlus/RuntimeCompiledCPlusPlus/wiki/Using-libraries-from-runtime-modifiable-classes) as we do in the next chapter, but instead as this is only one function we add a function pointer to the System Table:
+However we've not been able to move over the call to ```Present()``` at this point as this we need to call ```ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());``` which is a function in imgui_impl_dx11.h. We could move all the Dear ImGui code into a library and then [use the library from the runtime modifiable code](https://github.com/RuntimeCompiledCPlusPlus/RuntimeCompiledCPlusPlus/wiki/Using-libraries-from-runtime-modifiable-classes) as we do in the next chapter, but instead as this is only one function we add a function pointer to the System Table.
 
 Updates to SystemTable.h:
 ```
@@ -427,6 +422,7 @@ and then in RCCppMainLoop.cpp the end we have:
 ```
 
 The code up to this point is available in the example from the branch RCC++_With_D3D at https://github.com/dougbinks/RCCpp_DX11_Example/tree/RCC++_With_D3D. The D3D code can be modified at runtime, for example vsync can be turned off by changing ```g_pSys->pSwapChain->Present(1, 0);``` to ```g_pSys->pSwapChain->Present(0, 0);```.
+
 ## Using DirectX with RCC++: part 2
 Whilst most D3D functionality can be accessed through interface pointers, there are some functions which require linking to the appropriate D3D library. See the RCC++ wiki on [using libraries from runtime modifiable classes](https://github.com/RuntimeCompiledCPlusPlus/RuntimeCompiledCPlusPlus/wiki/Using-libraries-from-runtime-modifiable-classes) for more information on linking to libraries.
 
