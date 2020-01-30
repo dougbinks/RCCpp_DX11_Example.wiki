@@ -11,11 +11,13 @@ RCC++ is primarily designed to shorten iteration times in development - develope
 ## Getting the tutorial code
 The complete finished code for this tutorial, including Dear ImGui and RuntimeCompiledCPlusPlus can be found on [Github as RCCpp_DX11_Example](https://github.com/dougbinks/RCCpp_DX11_Example). Each chapter of the tutorial has a branch with the changes up to that point, so the implementation can be followed step by step.
 
-The easiest way to get hold of the example code if you have git is to run the following command using a shell you can run git from:
+The easiest way to get hold of the example code if you have git is to run the following command using a shell you can run git:
 
 ```
 git clone --recursive https://github.com/dougbinks/RCCpp_DX11_Example
 ```
+
+You can download git for windows from https://git-scm.com/download/win, and use the right click menu in Windows File Explorer to "Git Bash here" and then run git commands.
 
 This will create the directory RCCpp_DX11_Example and get the latest source code, using the ```--recursive``` option to download the Dear ImGui and RuntimeCompiledCPlusPlus code, which have been included in the tutorial repository as submodules. If you want to run further git commands from the command line you'll need to cd into the directory:
 
