@@ -39,14 +39,19 @@ The project is split into [several branches](https://github.com/dougbinks/RCCpp_
 1. master (latest code). - [branch](https://github.com/dougbinks/RCCpp_DX11_Example/tree/master) - [.zip](https://github.com/dougbinks/RCCpp_DX11_Example/archive/master.zip)
 
 With git the following command can be used to change branches (using the RCC++_With_ImGui branch as an example):
-
 ```
 git checkout RCC++_With_ImGui
 ```
+
 ## Initial Project Setup with Visual Studio
 In this section I'm going to give an overview of the steps needed to setup a Visual Studio solution and projects with the files needed for RCC++, using the Dear ImGui example app as a basis.
 
 Both Dear ImGui and RCC++ are on Github, and both provide Visual Studio project files. However, the project files need to be updated to match the version of VS in use. A simple approach to the project setup would be to fork each repo, but for this tutorial we copy the project files into another folder so we can keep the source repos clean of any changes.
+
+This is somewhat tedious so I recommend you skip to the next chapter - if you're following along with the code you can grab the starting project on branch Project_Setup in your git clone using:
+```
+git checkout Project_Setup
+```
 
 For detailed steps see the [repo commit history on branch  Project_Setup](https://github.com/dougbinks/RCCpp_DX11_Example/commits/Project_Setup).
 
