@@ -70,7 +70,7 @@ The setup consists of the following steps:
 1. Change the following paths in the project files ```RCCpp_DX11_Example.vcxproj.*``` we just renamed using a text editor with search and replace:
     1. Replace ```..\..``` with ```imgui```
     1. Replace ```..``` with ```imgui\examples```
-1. Copy the RCC++ project files to our root folder. Change the following paths using a text editor with search and replace
+1. Copy the RCC++ project files (```*.vcxproj``` and ```*.vcxproj.filters```) from folders ```RuntimeCompiledCPlusPlus\Aurora\RuntimeCompiler``` and ```RuntimeCompiledCPlusPlus\Aurora\RuntimeObjectSystem``` to our root folder. Change the following paths using a text editor with search and replace
     1. In ```RuntimeCompiler.vcxproj``` and ```RuntimeCompiler.vcxproj.filters``` ( renamed from RuntimeCompiler_VS2010.* ):
         1. Replace ```<ClCompile Include="``` with ```<ClCompile Include="RuntimeCompiledCPlusPlus\Aurora\RuntimeCompiler\```
         1. Replace ```<ClInclude Include="``` with ```<ClInclude Include="RuntimeCompiledCPlusPlus\Aurora\RuntimeCompiler\```
