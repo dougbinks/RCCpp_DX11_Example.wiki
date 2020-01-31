@@ -8,8 +8,11 @@ Runtime-Compiled C++ (RCC++) is a way to reliably make major changes to C++ code
 https://github.com/RuntimeCompiledCPlusPlus/RuntimeCompiledCPlusPlus
 
 RCC++ is primarily designed to shorten iteration times in development - developers can build their project, run it, make changes during runtime and see the results in a few seconds.
+
 ## Getting the tutorial code
 The complete finished code for this tutorial, including Dear ImGui and RuntimeCompiledCPlusPlus can be found on [Github as RCCpp_DX11_Example](https://github.com/dougbinks/RCCpp_DX11_Example). Each chapter of the tutorial has a branch with the changes up to that point, so the implementation can be followed step by step.
+
+[RCC++ Dear ImGui and DirectX Tutorial Video Part 1: Introduction and Getting the Code](https://youtu.be/5lOOLHmQPBU)
 
 The easiest way to get hold of the example code if you have git is to run the following command using a shell you can run git:
 
@@ -53,6 +56,8 @@ This is somewhat tedious so I recommend you skip to the next chapter - if you're
 git checkout Project_Setup
 ```
 
+[RCC++ Dear ImGui and DirectX Tutorial Video Part 2: Project Setup](https://youtu.be/DjUXy8omAbA)
+
 For detailed steps see the [repo commit history on branch  Project_Setup](https://github.com/dougbinks/RCCpp_DX11_Example/commits/Project_Setup).
 
 The principal steps are to create a new Visual Studio solution with the ```example_win32_directx11``` Dear ImGui example and the RCC++ libraries. RCC++ consists of two libraries:
@@ -89,6 +94,8 @@ The code up to this point is available in the example from the branch Project_Se
 
 ## Working RCC++
 The next step after the project setup is to get RCC++ working with the minimal code required.
+
+[RCC++ Dear ImGui and DirectX Tutorial Video Part 3: Working RCC++](https://youtu.be/6naS0dzZOtg)
 
 For detailed steps take a look at the  [repo commit history on branch  Working_RCC++](https://github.com/dougbinks/RCCpp_DX11_Example/commits/Working_RCC++). 
 
@@ -186,8 +193,11 @@ The important elements here are:
 The ```REGISTERSINGLETON``` macro and an alternative ```REGISTERCLASS``` macro are the primary methods through which the RuntimeObjectSystem in RCC++ is informed about which files are needed for compilation. At least one file must have a class registered through one of these macros. We'll show how to register code dependencies later on in this tutorial. See the [wiki page on Runtime Modifiable Classes](https://github.com/RuntimeCompiledCPlusPlus/RuntimeCompiledCPlusPlus/wiki/Runtime-Modifiable-Classes) for more information.
 
 The code up to this point is available in the example from the branch Working_RCC++ at https://github.com/dougbinks/RCCpp_DX11_Example/tree/Working_RCC++. At this point we can run the program. When we save out the file RCCppMainLoop.cpp we should see debug output in Visual Studio with the code compiling.
+
 ## Working Dear ImGui with RCC++
 Now that we have a working runtime compiled file, we add code to use Dear ImGui and call that from main.cpp.
+
+[RCC++ Dear ImGui and DirectX Tutorial Video Part 4: Dear ImGui with RCC++](https://youtu.be/rOiU3izL41k)
 
 For detailed steps see the [repo commit history on branch  RCC++_With_ImGui](https://github.com/dougbinks/RCCpp_DX11_Example/commits/RCC++_With_ImGui). 
 
@@ -324,6 +334,8 @@ The code up to this point is available in the example from the branch RCC++_With
 
 ## Using DirectX with RCC++: part 1
 For detailed steps take a look at the [repo commit history up to branch RCC++_With_D3D](https://github.com/dougbinks/RCCpp_DX11_Example/commits/RCC++_With_D3D).
+
+[RCC++ Dear ImGui and DirectX Tutorial Video Part 5: Using DirectX with RCC++](https://youtu.be/ut9yYSnFTCk)
 
 Most DirectX functionality uses interfaces (abstract base classes using pure virtual functions), which can be used without linking to a library. This means that passing a pointer and including a header is all that's needed to use them with RCC++, which can be done through the SystemTable.
 
