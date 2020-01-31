@@ -59,7 +59,7 @@ The principal steps are to create a new Visual Studio solution with the ```examp
 - the RuntimeCompiler which handles compiling; and 
 - RuntimeObjectSystem which handles automatically compiling the appropriate files (this will be detailed later) whenever a file is changed.
 
-A useful tip is that Visual Studio projects consist of two files - the .vcxproj and .vcxproj.filters file. The other VS files aren't required to setup a project.
+A useful tip is that Visual Studio projects consist of two files - the .vcxproj and .vcxproj.filters file. The other VS files aren't required to setup a project. In the following instructions, and in the example repository, we copy the project files we need rather than create them from scratch and add the required code, though for RCC++ the later approach is fairly simple.
 
 The setup consists of the following steps:
 1. Set up a new repo and add RCC++ and Dear ImGui as submodules. If git isn't being used this step would be to create an empty directory for the project and download RCC++ and Dear ImGui into separate sub-directories
